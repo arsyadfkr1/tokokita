@@ -4,7 +4,10 @@ use App\Http\Controllers\BarangController;
 use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [ProdukController::class, 'home'])->name('home');
+// Halaman utama diarahkan langsung ke katalog produk
+Route::get('/', function () {
+    return redirect('/katalog');
+});
 
 Route::get('/link_produk', [ProdukController::class, 'index']);
 
