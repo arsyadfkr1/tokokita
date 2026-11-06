@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Tugas 14: Log setiap query yang dieksekusi database
+        DB::listen(function ($q) {
+            logger($q->sql . ' | bindings: ' . json_encode($q->bindings));
+        });
     }
 }
