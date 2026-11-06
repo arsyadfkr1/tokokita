@@ -9,7 +9,7 @@
     <x-alert-status type="success" message="Selamat datang di TokoKita!" />
 
     <div class="row">
-        {{-- Menggunakan data asli dari database melalui Controller & Eloquent --}}
+        {{-- TODO 3a: pakai @forelse agar array kosong bisa ditangani --}}
         @forelse($barangs as $b)
             <x-card-barang :nama="$b->nama" :harga="$b->harga"
                 :stok="$b->stok" :kategori="$b->kategori->nama" />
@@ -18,5 +18,6 @@
         @endforelse
     </div>
 
+    {{-- TODO 3b: tampilkan jumlah produk memakai $loop->count / count --}}
     <p class="text-muted mt-3">Total produk: {{ count($barangs) }} item</p>
 @endsection
