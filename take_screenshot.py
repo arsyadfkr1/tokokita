@@ -15,7 +15,7 @@ def get_free_port():
     s.close()
     return port
 
-async def capture(url, output_path, clip=None):
+async def capture(url, output_path, clip=None, eval_js=None):
     port = get_free_port()
     chrome = subprocess.Popen([
         r'C:\Program Files\Google\Chrome\Application\chrome.exe',
@@ -47,6 +47,11 @@ async def capture(url, output_path, clip=None):
         
         ws_url = target_tab['webSocketDebuggerUrl']
         async with websockets.connect(ws_url, max_size=20*1024*1024) as ws:
+            if eval_js:
+                await ws.send(json.dumps({'id': 98, 'method': 'Runtime.evaluate', 'params': {'expression': eval_js}}))
+                await ws.recv()
+                await asyncio.sleep(0.5)
+
             params = {'format': 'png'}
             if clip:
                 params['clip'] = clip
@@ -69,4 +74,5 @@ async def capture(url, output_path, clip=None):
 if __name__ == '__main__':
     url = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8000/katalog'
     out = sys.argv[2] if len(sys.argv) > 2 else r'screenshot\screenshot.png'
-    asyncio.run(capture(url, out))
+    js = sys.argv[3] if len(sys.argv) > 3 else None
+    asyncio.run(capture(url, out, eval_js=js))

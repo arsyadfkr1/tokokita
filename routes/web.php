@@ -6,10 +6,13 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman utama diarahkan langsung ke katalog produk
 Route::get('/', function () {
-    return redirect('/katalog');
+    return redirect()->route('barang.index');
 });
 
 Route::get('/link_produk', [ProdukController::class, 'index']);
 
-// Sesi 3 (Tugas 13): Rute mengarah ke BarangController
+// Tugas 1: Resource route untuk CRUD barang
+Route::resource('barang', BarangController::class);
+
+// Rute katalog lama boleh dipertahankan (P15)
 Route::get('/katalog', [BarangController::class, 'index'])->name('katalog');
