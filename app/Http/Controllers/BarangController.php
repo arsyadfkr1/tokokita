@@ -44,6 +44,25 @@ class BarangController extends Controller
             'harga' => ['required', 'integer', 'min:0'],
             'stok' => ['required', 'integer', 'min:0'],
             'kategori_id' => ['required', 'exists:kategoris,id'],
+        ], [
+            // pesan kustom per aturan
+            'nama.required' => 'Nama produk wajib diisi.',
+            'nama.max' => 'Nama produk maksimal 100 karakter.',
+            'sku.required' => 'SKU wajib diisi.',
+            'sku.unique' => 'SKU ini sudah dipakai produk lain.',
+            'harga.required' => 'Harga wajib diisi.',
+            'harga.integer' => 'Harga harus berupa angka.',
+            'harga.min' => 'Harga tidak boleh negatif.',
+            'stok.required' => 'Stok wajib diisi.',
+            'stok.integer' => 'Stok harus berupa angka.',
+            'stok.min' => 'Stok tidak boleh negatif.',
+            'kategori_id.required' => 'Kategori wajib dipilih.',
+            'kategori_id.exists' => 'Kategori yang dipilih tidak tersedia.',
+        ], [
+            // alias nama field agar pesan lebih ramah
+            'nama' => 'Nama Produk',
+            'sku' => 'SKU',
+            'kategori_id' => 'Kategori',
         ]);
         // TODO 4b: simpan lewat Model (butuh $fillable dari P15!)
         Barang::create($data); // hanya data yang lolos validasi yang disimpan
@@ -86,7 +105,24 @@ class BarangController extends Controller
             'stok' => ['required', 'integer', 'min:0'],
             'kategori_id' => ['required', 'exists:kategoris,id'],
         ], [
+            // pesan kustom per aturan
+            'nama.required' => 'Nama produk wajib diisi.',
+            'nama.max' => 'Nama produk maksimal 100 karakter.',
+            'sku.required' => 'SKU wajib diisi.',
             'sku.unique' => 'SKU ini sudah dipakai produk lain.',
+            'harga.required' => 'Harga wajib diisi.',
+            'harga.integer' => 'Harga harus berupa angka.',
+            'harga.min' => 'Harga tidak boleh negatif.',
+            'stok.required' => 'Stok wajib diisi.',
+            'stok.integer' => 'Stok harus berupa angka.',
+            'stok.min' => 'Stok tidak boleh negatif.',
+            'kategori_id.required' => 'Kategori wajib dipilih.',
+            'kategori_id.exists' => 'Kategori yang dipilih tidak tersedia.',
+        ], [
+            // alias nama field agar pesan lebih ramah
+            'nama' => 'Nama Produk',
+            'sku' => 'SKU',
+            'kategori_id' => 'Kategori',
         ]);
 
         $barang->update($data);
