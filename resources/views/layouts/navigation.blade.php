@@ -19,7 +19,7 @@
                         {{ __('Kelola Produk') }}
                     </x-nav-link>
                     <x-nav-link :href="route('katalog')" :active="request()->routeIs('katalog')">
-                        {{ __('Katalog Publik') }}
+                        {{ __('Katalog') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -80,7 +80,7 @@
                 {{ __('Kelola Produk') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('katalog')" :active="request()->routeIs('katalog')">
-                {{ __('Katalog Publik') }}
+                {{ __('Katalog') }}
             </x-responsive-nav-link>
         </div>
 
