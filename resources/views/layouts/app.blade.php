@@ -12,7 +12,6 @@
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ url('/') }}">TOKOKITA</a>
             <div class="d-flex align-items-center gap-3">
-                <a href="{{ route('katalog') }}" class="btn btn-outline-info btn-sm">Katalog Publik</a>
                 @auth
                     <a href="{{ route('dashboard') }}" class="btn btn-outline-light btn-sm">Dashboard</a>
                     <form method="POST" action="{{ route('logout') }}" class="d-inline">
