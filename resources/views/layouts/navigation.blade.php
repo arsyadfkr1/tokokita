@@ -16,9 +16,6 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                     <x-nav-link :href="route('barang.index')" :active="request()->routeIs('barang.*')">
-                        {{ __('Kelola Produk') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('katalog')" :active="request()->routeIs('katalog')">
                         {{ __('Katalog') }}
                     </x-nav-link>
                 </div>
@@ -77,9 +74,6 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('barang.index')" :active="request()->routeIs('barang.*')">
-                {{ __('Kelola Produk') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('katalog')" :active="request()->routeIs('katalog')">
                 {{ __('Katalog') }}
             </x-responsive-nav-link>
         </div>
