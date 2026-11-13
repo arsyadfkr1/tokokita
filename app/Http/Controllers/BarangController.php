@@ -37,9 +37,15 @@ class BarangController extends Controller
     {
         // TODO 2c: (diisi di Tugas 4)
         // TODO 4a: ambil SEMUA input sekaligus (mass assignment)
-        $data = $request->all();
+        $data = $request->validate([
+            'nama' => ['required', 'string', 'max:100'],
+            'sku' => ['required', 'max:30', 'unique:barangs'],
+            'harga' => ['required', 'integer', 'min:0'],
+            'stok' => ['required', 'integer', 'min:0'],
+            'kategori_id' => ['required', 'exists:kategoris,id'],
+        ]);
         // TODO 4b: simpan lewat Model (butuh $fillable dari P15!)
-        Barang::create($data);
+        Barang::create($data); // hanya data yang lolos validasi yang disimpan
         // TODO 4c: kembali ke daftar sambil membawa pesan sukses (flash session)
         return redirect()->route('barang.index')->with('sukses', 'Produk berhasil ditambahkan!');
     }
