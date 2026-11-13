@@ -5,6 +5,17 @@
 @section('content')
 <h2 class="mb-4">Tambah Produk Baru</h2>
 
+{{-- kotak error: muncul hanya bila validasi gagal --}}
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $e)
+                <li>{{ $e }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <form method="POST" action="{{ route('barang.store') }}">
     {{-- TODO 3a: token keamanan form - apa yang wajib ada di sini? --}}
     @csrf
@@ -27,13 +38,13 @@
 
         <div class="col-md-4 mb-3">
             <label class="form-label">Stok</label>
-            <input type="number" name="stok" class="form-control" min="0" value="{{ old('stok', 0) }}" required>
+            <input type="number" name="stok" class="form-control" min="0" value="{{ old('stok') }}" required>
         </div>
 
         <div class="col-md-4 mb-3">
             <label class="form-label">Kategori</label>
             {{-- TODO 3b: dropdown diisi di Tugas 5 --}}
-            <select name="kategori_id" class="form-select" required>
+            <select name="kategori_id" class="form-select">
                 <option value="">- pilih kategori -</option>
                 {{-- TODO 5: loop $kategoris memakai @forelse --}}
                 @forelse($kategoris as $k)
