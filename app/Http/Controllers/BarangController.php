@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Barang;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class BarangController extends Controller
 {
@@ -74,7 +75,21 @@ class BarangController extends Controller
     public function update(Request $request, Barang $barang)
     {
         // TODO 2e: (diisi di Tugas 6)
-        $barang->update($request->all());
+        $data = $request->validate([
+            'nama' => ['required', 'string', 'max:100'],
+            'sku' => [
+                'required',
+                'max:30',
+                Rule::unique('barangs')->ignore($barang->id),
+            ],
+            'harga' => ['required', 'integer', 'min:0'],
+            'stok' => ['required', 'integer', 'min:0'],
+            'kategori_id' => ['required', 'exists:kategoris,id'],
+        ], [
+            'sku.unique' => 'SKU ini sudah dipakai produk lain.',
+        ]);
+
+        $barang->update($data);
         return redirect()->route('barang.index')
             ->with('sukses', 'Produk berhasil diperbarui!');
     }

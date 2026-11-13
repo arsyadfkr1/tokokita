@@ -5,6 +5,16 @@
 @section('content')
 <h2 class="mb-4">Edit Produk: {{ $barang->nama }}</h2>
 
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $e)
+                <li>{{ $e }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 {{-- TODO 6a: action harus ke barang.update + method spoofing --}}
 <form method="POST" action="{{ route('barang.update', $barang->id) }}">
     @csrf
@@ -42,7 +52,7 @@
             <select name="kategori_id" class="form-select" required>
                 @forelse($kategoris as $k)
                     <option value="{{ $k->id }}"
-                        {{ $k->id == $barang->kategori_id ? 'selected' : '' }}>
+                        {{ old('kategori_id', $barang->kategori_id) == $k->id ? 'selected' : '' }}>
                         {{ $k->nama }}
                     </option>
                 @empty
